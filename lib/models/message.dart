@@ -10,9 +10,13 @@ class Message {
   final bool isImage;
   final bool isFile;
   final String? fileName;
+  final bool isVoice;
+  final String? voiceUrl;
+  final int? voiceDuration;
   final int heartCount; 
   final List<String> likedBy;
   final bool seen;
+  final List<String> deletedFor;
   
 
   Message({
@@ -24,9 +28,13 @@ class Message {
     this.isImage = false,
     this.isFile = false,
     this.fileName,
+    this.isVoice = false,
+    this.voiceUrl,
+    this.voiceDuration,
     this.heartCount = 0,
     this.likedBy = const [],
     this.seen= false,
+    this.deletedFor = const [],
   });
 
   Map<String, dynamic> toMap() {
@@ -39,9 +47,13 @@ class Message {
       'isImage': isImage,
       'isFile': isFile,
       'fileName': fileName,
+      'isVoice': isVoice,
+      'voiceUrl': voiceUrl,
+      'voiceDuration': voiceDuration,
       'heartCount': heartCount,
       'likedBy': likedBy,
       'seen': seen,
+      'deletedFor': deletedFor,
       
     };
   }
@@ -56,9 +68,13 @@ class Message {
       isImage: map['isImage'] ?? false,
       isFile: map['isFile'] ?? false,
       fileName: map['fileName'],
+      isVoice: map['isVoice'] ?? false,
+      voiceUrl: map['voiceUrl'],
+      voiceDuration: map['voiceDuration'],
       heartCount: map['heartCount'] ?? 0,
       seen : map['seen'] ?? false,
       likedBy: List<String>.from(map['likedBy'] ?? []),
+      deletedFor: List<String>.from(map['deletedFor'] ?? []),
     );
   }
 }

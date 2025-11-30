@@ -10,7 +10,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  firebase_core: ^4.2.1
+
+  flutter_webrtc: ^0.12.3   # WebRTC natif, embedding V2
+  socket_io_client: ^2.0.0
+  record: ^5.1.2            # enregistrement audio (aligné flutter_ai_toolkit)
+
+
+  firebase_core: 4.2.1
+  permission_handler: ^11.3.1
+  audioplayers: ^6.1.0
+
+
   cupertino_icons: ^1.0.8
   firebase_auth: ^6.1.1
   cloud_firestore: ^6.0.3
@@ -27,7 +37,7 @@ dependencies:
   intl: ^0.18.1
   provider: ^6.0.5
   flutter_image_compress: ^2.3.0 
-  record: ^6.1.2
+
   open_file: ^3.5.10
   path_provider: ^2.1.5
   google_generative_ai: ^0.4.7
@@ -43,6 +53,9 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+
+dependency_overrides:
+  record_linux: ^1.2.1
 
 flutter:
 

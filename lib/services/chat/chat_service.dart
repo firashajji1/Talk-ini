@@ -2,15 +2,13 @@
 import '../../models/message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'dart:io';
-import 'package:http/http.dart' as http;
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
-import 'package:image_picker/image_picker.dart';
+import 'dart:io';
 
 class ChatService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final ImagePicker _picker = ImagePicker();
 
   // get user stream
   Stream<List<Map<String, dynamic>>> getUsersStream() {
@@ -43,6 +41,9 @@ class ChatService {
   bool isImage = false,
   bool isFile = false,
   String? fileName,
+  bool isVoice = false,
+  String? voiceUrl,
+  int? voiceDuration,
 
 }) async {
   final String currentUserID = _auth.currentUser!.uid;
@@ -59,6 +60,9 @@ class ChatService {
     isImage: isImage,
     isFile: isFile,
     fileName: fileName, 
+    isVoice: isVoice,
+    voiceUrl: voiceUrl,
+    voiceDuration: voiceDuration,
     heartCount: 0,
     seen: false,
   );
@@ -66,11 +70,16 @@ class ChatService {
   List<String> ids = [currentUserID, recieverID]..sort();
   String chatroomID = ids.join('_');
 
-  await _firestore
-      .collection("chat_rooms")
-      .doc(chatroomID)
-      .collection("messages")
-      .add(newMessage.toMap());
+  try {
+    await _firestore
+        .collection("chat_rooms")
+        .doc(chatroomID)
+        .collection("messages")
+        .add(newMessage.toMap());
+  } catch (e) {
+    debugPrint("sendMessage failed: $e");
+    rethrow;
+  }
 }
 
   // send image
